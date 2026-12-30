@@ -4,46 +4,311 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ôn thi Đức Béo 2</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%93%9A%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       color-scheme: light dark;
       --bg: light-dark(#fff7fa, #22101a);
       --card: light-dark(#ffffff, #2d1522);
+      --soft: light-dark(#ffe8f0, #3a1a2a);
       --line: light-dark(#f6c9da, #5b2c42);
       --ink: light-dark(#4b1730, #ffeaf2);
       --mut: light-dark(#874a64, #dfafc4);
-      --pri: light-dark(#d32d68, #ffa3c4);
+      --pri: light-dark(#d32d68, #c92f69);
+      --lk: light-dark(#b8225a, #ffa3c4);
+      --ok: light-dark(#12703f, #7bdca0);
+      --okb: light-dark(#e0f6e8, #14301f);
+      --bounce: cubic-bezier(.34, 1.56, .64, 1);
     }
+
+    * { box-sizing: border-box; }
+
     body {
-      font-family: system-ui, -apple-system, sans-serif;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
       margin: 0;
-      background: var(--bg);
+      min-height: 100vh;
+      font-family: "Nunito", system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, light-dark(#ffe0ec, #3b182a), transparent 40%),
+        radial-gradient(circle at 88% 90%, light-dark(#ffeff5, #2f1422), transparent 45%),
+        var(--bg);
       color: var(--ink);
-      text-align: center;
-      padding: 24px;
+      display: flex;
+      flex-direction: column;
     }
+
+    h1, h2, .btn, .badge, .eyebrow {
+      font-family: "Baloo 2", "Nunito", system-ui, sans-serif;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 40px 20px 56px;
+      flex: 1;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 34px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 15px 3px;
+      border-radius: 999px;
+      background: var(--soft);
+      border: 1.5px solid var(--line);
+      color: var(--lk);
+      font-size: 14.5px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(34px, 6vw, 52px);
+      line-height: 1.08;
+      font-weight: 800;
+      color: var(--pri);
+    }
+
+    .subtitle {
+      margin: 0 auto;
+      max-width: 560px;
+      color: var(--mut);
+      font-size: 16.5px;
+      line-height: 1.6;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+      align-items: stretch;
+    }
+
     .card {
-      max-width: 480px;
-      padding: 32px;
-      border-radius: 22px;
       background: var(--card);
       border: 2px solid var(--line);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+      border-radius: 24px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 10px 24px light-dark(rgba(211, 45, 104, 0.08), rgba(0, 0, 0, 0.25));
+      transition: transform 0.2s var(--bounce), border-color 0.2s ease;
     }
-    h1 { margin: 0 0 12px; font-size: 28px; color: var(--pri); }
-    p { color: var(--mut); line-height: 1.6; margin: 8px 0 0; }
-    code { color: var(--pri); }
+
+    .card.live:hover {
+      transform: translateY(-4px);
+      border-color: var(--pri);
+    }
+
+    .card.soon {
+      background: transparent;
+      border-style: dashed;
+      box-shadow: none;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      font-size: 27px;
+      background: var(--soft);
+      border: 1.5px solid var(--line);
+    }
+
+    .badge {
+      font-size: 13px;
+      font-weight: 700;
+      padding: 3px 12px 1px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .badge.ready {
+      background: var(--okb);
+      color: var(--ok);
+    }
+
+    .badge.pending {
+      background: var(--soft);
+      color: var(--mut);
+    }
+
+    .card h2 {
+      margin: 0;
+      font-size: 23px;
+      line-height: 1.22;
+      font-weight: 700;
+    }
+
+    .card h2 a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .card h2 a:hover {
+      color: var(--pri);
+    }
+
+    .desc {
+      margin: 0;
+      color: var(--mut);
+      font-size: 15px;
+      line-height: 1.55;
+      flex: 1;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      font-size: 13px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--soft);
+      color: var(--ink);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 46px;
+      padding: 10px 18px 8px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 17px;
+      font-weight: 700;
+      margin-top: 6px;
+      background: var(--pri);
+      color: #fff;
+      transition: transform 0.16s var(--bounce), filter 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn.disabled {
+      background: var(--soft);
+      color: var(--mut);
+      pointer-events: none;
+    }
+
+    footer {
+      text-align: center;
+      padding: 18px 20px 28px;
+      color: var(--mut);
+      font-size: 13.5px;
+    }
+
+    footer a {
+      color: var(--lk);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 480px) {
+      .wrap { padding: 28px 16px 40px; }
+    }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h1>📚 Ôn thi Đức Béo 2</h1>
-    <p>Trang GitHub Pages đã sẵn sàng!</p>
-    <p>Hãy tải source code (bao gồm file <code>index.html</code>) lên repository để thay thế trang tạm này.</p>
-  </div>
+  <main class="wrap">
+    <header>
+      <div class="eyebrow">📚 Tổng hợp tài liệu &amp; đề luyện</div>
+      <h1>Ôn thi Đức Béo 2</h1>
+      <p class="subtitle">Chọn môn học bên dưới để bắt đầu ôn tập, xem sơ đồ tư duy và làm đề thi thử. Tiến độ học được tự động lưu trên trình duyệt của máy đang dùng.</p>
+    </header>
+
+    <section class="grid" aria-label="Danh sách các môn ôn thi">
+      <!-- Môn 1 -->
+      <article class="card live">
+        <div class="card-top">
+          <div class="icon" aria-hidden="true">🐰</div>
+          <span class="badge ready">Đã sẵn sàng</span>
+        </div>
+        <h2>
+          <a href="./mon/quan-ly-dieu-duong/">Quản lý điều dưỡng và NCKH</a>
+        </h2>
+        <p class="desc">
+          Ôn thi trắc nghiệm môn Quản lý điều dưỡng và Nghiên cứu khoa học (MĐ20): lộ trình học đến ngày thi, bài giảng, mindmap, luyện câu hỏi, thi thử có đồng hồ và ôn lại câu sai.
+        </p>
+        <div class="meta">
+          <span class="chip">22 bài giảng</span>
+          <span class="chip">1.623 câu hỏi</span>
+          <span class="chip">32 đề thi thử</span>
+        </div>
+        <a class="btn" href="./mon/quan-ly-dieu-duong/">Bắt đầu ôn tập →</a>
+      </article>
+
+      <!-- Môn 2 -->
+      <article class="card live">
+        <div class="card-top">
+          <div class="icon" aria-hidden="true">🕷️</div>
+          <span class="badge ready">Đã sẵn sàng</span>
+        </div>
+        <h2>
+          <a href="./mon/phcn-xuong-khop-noi-khoa/">PHCN Xương khớp và Nội khoa</a>
+        </h2>
+        <p class="desc">
+          Ôn thi trắc nghiệm Phục hồi chức năng Xương khớp, cột sống và Nội khoa: lộ trình theo ngày thi từng môn, bài giảng, mindmap, thi thử có đồng hồ và sổ câu sai.
+        </p>
+        <div class="meta">
+          <span class="chip">30 bài giảng</span>
+          <span class="chip">1.178 câu hỏi</span>
+          <span class="chip">23 đề thi thử</span>
+        </div>
+        <a class="btn" href="./mon/phcn-xuong-khop-noi-khoa/">Bắt đầu ôn tập →</a>
+      </article>
+
+      <!-- Ô chờ môn tiếp theo -->
+      <article class="card soon">
+        <div class="card-top">
+          <div class="icon" aria-hidden="true">📝</div>
+          <span class="badge pending">Đang cập nhật</span>
+        </div>
+        <h2>Các môn tiếp theo</h2>
+        <p class="desc">
+          Các môn học mới sẽ được bổ sung dần vào đây ngay khi có tài liệu.
+        </p>
+        <span class="btn disabled">Sắp có thêm môn mới</span>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    Lưu trữ trên <a href="https://github.com/dangthuylinh13042006-meo/on-thi-duc-beo-2" target="_blank" rel="noopener">GitHub Pages · on-thi-duc-beo-2</a>
+  </footer>
 </body>
 </html>
